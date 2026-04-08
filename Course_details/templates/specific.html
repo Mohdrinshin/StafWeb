@@ -1,0 +1,149 @@
+{% extends "nav.html" %}
+{% block content %}
+<main class="flex-1 p-6 overflow-auto">
+    <div class="p-6 max-w-4xl mx-auto space-y-6">
+
+        <a href="{% url 'read_courses' %}"
+            class="inline-flex items-center gap-2  text-gray-500 px-4 py-2 rounded-lg text-sm mb-6 hover:bg-[#0b3165] hover:text-white"><i
+                class="fa-solid fa-arrow-left" style="color: rgb(0, 0, 0);"></i>Back to Courses</a>
+
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">{{course.course_name}}</h1>
+                <p class="text-gray-400 mt-1">{{course.career_path}}</p>
+            </div>
+            <a href="javascript:void(0)" onclick="shareWhatsApp()" class="sm:ml-auto"
+                style="font-size: 50px; line-height: 1;">
+                <i class="fa-brands fa-whatsapp" style="color: rgb(37, 211, 102);"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div class="border border-gray-200 rounded-xl p-4 flex items-center gap-3 bg-white">
+                <div
+                    class="text-blue-700  bg-blue-100 text-lg font-bold w-12 h-12 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-indian-rupee-sign color-blue"></i></div>
+                <div>
+                    <p class="text-gray-400 text-xs ">Total Price</p>
+                    <p class="text-xl font-bold text-gray-800"><i
+                            class="fa-solid fa-indian-rupee-sign color-blue"></i>{{total_fees}}</p>
+                </div>
+            </div>
+
+            <div class="border border-gray-200 rounded-xl p-4 flex items-center gap-3 bg-white">
+                <div
+                    class="text-green-700  bg-green-100 text-lg font-bold w-12 h-12 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-indian-rupee-sign color-blue"></i></div>
+                <div>
+                    <p class="text-gray-400 text-xs ">Discount Price</p>
+                    <p class="text-xl font-bold text-green-500"><i
+                            class="fa-solid fa-indian-rupee-sign color-blue"></i>{{discount_price}}</p>
+                    <p class="text-green-500 text-xs">{{discount_percent}}% off</p>
+                </div>
+            </div>
+
+            <div class="border border-gray-200 rounded-xl p-4 flex items-center gap-3 bg-white">
+                <div
+                    class="text-blue-700  bg-blue-100 text-lg font-bold w-12 h-12 rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-clock" style="color: rgb(9, 53, 218);"></i></div>
+                <div>
+                    <p class="text-gray-400 text-xs ">Duration</p>
+                    <p class="text-xl font-bold text-gray-800">{{course.Duration}}</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="p-6 max-w-4xl mx-auto space-y-6">
+        <div class="border border-gray-200 rounded-xl p-5 mb-4 bg-white">
+            <h2 class="font-semibold text-gray-700 mb-4"><i class="fa-solid fa-book-open color-black"></i> Courses
+                Modules / Syllabus</h2>
+            <ul class="space-y-2">
+                {% for item in course.Syllabus.splitlines%}
+                <li class="flex items-center gap-3">
+                    <span
+                        class="bg-blue-100 text-blue-700 text-us font-bold w-6 h-6 rounded-full flex items-center justify-center">
+                        {{forloop.counter}}
+                    </span>
+                    <span class="text-gray-600 text-sm">{{item}}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mb-4 bg-white">
+            <h2 class="fomt-semibold text-gray-700 mb-3"><i class="fa-solid fa-award" style="color: rgb(0, 0, 0);"></i>
+                Certificate Information</h2>
+            <p class="text-gray-600 text-sm">{{course.Certificate_Information}}</p>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mb-6 bg-white">
+            <h2 class="fomt-semibold text-gray-700 mb-3"><i class="fa-solid fa-users" style="color: rgb(0, 0, 0);"></i>
+                Target Audience</h2>
+            <p class="text-gray-600 text-sm">{{course.target_audience}}</p>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mb-6 bg-white">
+            <h2 class="fomt-semibold text-gray-700 mb-3"><i class="fa-regular fa-circle-check"
+                    style="color: rgb(0, 0, 0);"></i> Career Path</h2>
+            <ul class="space-y-2">
+                {% for item in course.career_path.splitlines %}
+                <li class="flex itemm-center gap-2">
+                    <span
+                        class="text-green-500 bg-green-100 text-us font-bold w-6 h-6 rounded-full flex items-center justify-center"><i
+                            class="fa-regular fa-circle-check color-green"></i></span>
+                    <span class="text-gray-600 text-sm">{{item}}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mb-6 bg-white">
+
+            <img src="{{course.brochure_object.Brochure_img.url}}" alt="{{course.brochure_object.title}}">
+        </div>
+
+    </div>
+</main>
+<script>
+    async function shareWhatsApp() {
+        var courseName = "{{ course.course_name }}";
+        var totalFees = "{{ course.Total_fees }}";
+        var discountPrice = "{{ discount_price }}";
+        var duration = "{{ course.Duration }}";
+        var imageUrl = "{{ course.brochure_object.Brochure_img.url }}";
+        var discountPercent = "{{ discount_percent }}";
+
+        var message = "🎓 *" + courseName + "*" +
+            "\n\n💰 Total Price: ₹" + totalFees +
+            "\n🔥 Discount Price: ₹" + discountPrice + " *(" + discountPercent + "% OFF)*" +
+            "\n⏱️ Duration: " + duration +
+            "\n\n📞 Contact: G-TEC Education, Pandikkad :- +91 8891250789";
+
+        if (navigator.share) {
+            try {
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                const file = new File([blob], "brochure.jpg", { type: blob.type });
+                await navigator.share({
+                    title: courseName,
+                    text: message,
+                    files: [file]
+                });
+            } catch (err) {
+                fallbackShare(message);
+            }
+        } else {
+            fallbackShare(message);
+        }
+    }
+
+    function fallbackShare(message) {
+        var encoded = encodeURIComponent(message);
+        window.open("https://wa.me/?text=" + encoded, "_blank");
+    }
+</script>
+
+{% endblock content %}

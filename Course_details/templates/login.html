@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<style>
+    body{
+        background-color:#0b3165;
+    }
+    .text_p{
+        color:#0b3165;
+    }
+    input, select, textarea {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+</style>
+<body class="min-h-screen flex items-center justify-center">
+
+    <div class="bg-white rounded-2xl shadow-sxl p-8 w-full max-w-md mx-4">
+        
+        <div class="flex justify-center mb-4">
+            {% load static %}
+            <img src="{%static 'gtec_logo.jpg'%}" alt="" class="w-20 h-20 rounded-2xl object-cover">
+        </div>
+        
+        <h1 class="text-2xl font-bold text-center text-gray-800 mb-1">Welcome Back</h1>
+           <p class="text-center text-gray-500 text-sm mb-6">Sign in to G-TEC Dashboard</p>
+           
+           <form action="" method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="w-full py-3 rounded-lg text-white font-semibold text-sm flex items-center justify-center gap-2 transition hover:opacity-90 mt-2"
+            style="background-color:#0b3165;">
+                <span>→]</span> Sign IN
+            </button>
+           </form>
+
+          <!-- <p class="text-center text-gray-500 text-sm mt-4">
+                Don't have an account?
+              <a href="# class="text font-medium hover:underline text_p">Register</a>
+            </p> -->
+
+    </div>
+
+</body>
+</html>

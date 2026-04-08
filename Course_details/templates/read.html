@@ -1,0 +1,180 @@
+{% extends "nav.html" %}
+{% block content %}
+<div class="p-6">
+
+    <div class="mb-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Courses</h1>
+            <p class="text-gray-500 text-sm">Manage courses offered at G-TEC.</p>
+        </div>
+
+        <div class="w-full md:w-auto md:flex-1 md:max-w-3xl md:mx-4 flex flex-col lg:flex-row gap-3 order-last md:order-none">
+            
+            <input type="text" id="searchInput" placeholder="Search by course name..." class="w-full lg:flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            
+            <div class="flex flex-row gap-2 w-full lg:w-auto">
+                <button type="button" id="clearBtn" class="hidden px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-lg transition-colors whitespace-nowrap">
+                    Clear
+                </button>
+                
+                <button type="button" id="searchBtn" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap">
+                    Search
+                </button>
+
+                <select id="departmentFilter" class="flex-1 lg:flex-none px-4 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer min-w-[140px] whitespace-nowrap">
+                    <option value="all">All Departments</option>
+                    <option value="software">Software</option>
+                    <option value="multimedia">Multimedia</option>
+                    <option value="accounting">Accounting</option>
+                </select>
+            </div>
+            
+        </div>
+
+        <a href="/admin/" class="text-gray-800 font-bold hover:text-blue-600 ml-auto md:ml-0 whitespace-nowrap">General Settings</a>
+    </div>
+
+    <div class="bg-white rounded-xl border border-gray-200 overflow-x-auto">
+        <table class="w-full text-sm text-left">
+            <thead class="border-b border-gray-200">
+                <tr class="text-gray-500 font-medium">
+                    <th class="px-6 py-4">Name</th>
+                    <th class="px-6 py-4">Duration</th>
+                    <th class="px-6 py-4">Fees</th>
+                    <th class="px-6 py-4">Miscellaneous Charge</th>
+                    <th class="px-6 py-4">Total Fees</th>
+                    <th class="px-6 py-4">Discount Fee</th>
+                    <th class="px-6 py-4">Share</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in courses %}
+                <tr class="border-b border-gray-100 hover:bg-gray-50 course-row" data-department="{{ i.department.department|default:'' }}">
+                    <td class="px-6 py-4 font-medium text-gray-800 course-name">
+                        <a href="{% url 'specific' i.id %}"
+                            class="hover:text-blue-600 hover:underline">{{i.course_name}}</a>
+                    </td>
+                    <td class="px-6 py-4 text-gray-600">{{i.Duration}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.fees}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.miseellaneus_charge}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{original}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{discount}}</td>
+                    <td class="px-6 py-4 text-gray-600">
+                        <a href="javascript:void(0)"
+                            onclick="shareWhatsApp('{{i.course_name}}', '{{original}}', '{{discount}}', '{{i.Duration}}','{{i.brochure_object.Brochure_img.url}}')">
+                            <i class="fa-regular fa-share-from-square" style="color: #757575;"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.getElementById("clearBtn");
+        const searchBtn = document.getElementById("searchBtn");
+        const departmentFilter = document.getElementById("departmentFilter");
+        const rows = document.querySelectorAll(".course-row");
+
+        let appliedSearchTerm = "";
+
+        if(searchInput && clearBtn) {
+            searchInput.addEventListener("input", function() {
+                if (searchInput.value.length > 0) {
+                    clearBtn.classList.remove("hidden");
+                } else {
+                    clearBtn.classList.add("hidden");
+                }
+            });
+
+            clearBtn.addEventListener("click", function() {
+                searchInput.value = "";
+                clearBtn.classList.add("hidden");
+                appliedSearchTerm = "";
+                filterCourses();
+            });
+        }
+
+        function filterCourses() {
+            const dept = departmentFilter ? departmentFilter.value.toLowerCase() : "all";
+
+            rows.forEach(row => {
+                const courseNameElement = row.querySelector(".course-name a");
+                const courseName = courseNameElement ? courseNameElement.textContent.toLowerCase() : "";
+                const rowDept = (row.getAttribute("data-department") || "").toLowerCase();
+
+                const matchesSearch = courseName.includes(appliedSearchTerm);
+                const matchesDept = dept === "all" || rowDept === dept;
+
+                if (matchesSearch && matchesDept) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        function executeSearch() {
+            if(searchInput) {
+                appliedSearchTerm = searchInput.value.toLowerCase().trim();
+            }
+            filterCourses();
+        }
+
+        if(searchBtn) {
+            searchBtn.addEventListener("click", executeSearch);
+        }
+
+        if(searchInput) {
+            searchInput.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    executeSearch();
+                }
+            });
+        }
+
+        if(departmentFilter) {
+            departmentFilter.addEventListener("change", executeSearch);
+        }
+    });
+
+    async function shareWhatsApp(courseName, totalFees, discountPrice, duration, imageUrl) {
+
+        var message = "🎓 *" + courseName + "*" +
+            "\n\n💰 Total Price: ₹" + totalFees +
+            "\n🔥 Discount Price: ₹" + discountPrice +
+            "\n⏱️ Duration: " + duration +
+            "\n\n📞 Contact: G-TEC Education, Pandikkad :- +91 8891250789";
+
+        if (navigator.share) {
+            try {
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                const file = new File([blob], "brochure.jpg", { type: blob.type });
+
+                await navigator.share({
+                    title: courseName,
+                    text: message,
+                    files: [file]
+                });
+
+            } catch (err) {
+                fallbackShare(message);
+            }
+        } else {
+            fallbackShare(message);
+        }
+    }
+
+    function fallbackShare(message) {
+        var encoded = encodeURIComponent(message);
+        window.open("https://wa.me/?text=" + encoded, "_blank");
+    }
+</script>
+
+{% endblock content %}

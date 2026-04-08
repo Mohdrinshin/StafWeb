@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+    <title>Document</title>
+    {% endblock title %}
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/cjs/lucide.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+  <div class="w-full md:w-64 bg-[#0b3165] text-white md:min-h-screen flex flex-col">
+
+    <div class="flex items-center gap-3 p-5 border-b border-[#1f457a]">
+        {% load static %}
+      <img 
+      src="{%static 'gtec_logo.jpg'%}"
+      class="w-10 h-10 rounded-lg"
+      alt="GTEC">
+
+      <div>
+        <h1 class="font-semibold text-white">
+          G-TEC Education
+        </h1>
+        <p class="text-sm text-blue-200">
+          Pandikkad
+        </p>
+      </div>
+
+    </div>
+
+    <div class="p-4 space-y-2 flex-1">
+
+  <a href="{% url "read_courses" %}"
+     class="flex items-center gap-3 px-4 py-3 rounded-xl 
+     text-white hover:bg-[#174482]
+     transition duration-200">
+
+    <i class="fa-solid fa-graduation-cap"></i>Courses
+  </a>
+
+   <a href="{% url "certificate" %}"
+     class="flex items-center gap-3 px-4 py-3 rounded-xl 
+     text-white hover:bg-[#174482]
+     transition duration-200">
+
+    <i class="fa-solid fa-book-open"></i>Certificates
+  </a> 
+  </div>
+
+  <div class="p-4 space-y-1 border-t border-[#1f457a] ">
+    <a href="{% url "logout" %}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white hover:bg-[#174482] transition duration-200"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+  </div>
+
+  
+
+    </div>
+        <div class="flex-1 flex flex-col">
+        <div class="w-full bg-white border-b border-[#a5aaae] flex items-center justify-between px-6 py-4">
+          {% if user.is_authenticated %}
+        <h1 class="text-lg font-semibold ml-auto ">{{data.email}}</h1>
+
+          {% else %}
+          <a href="{% url "login" %}" class=" ml-auto bg-[#0b3165] text-white text-xs px-5 py-3 rounded-full hover:text-white">Login</a>
+          {% endif %}
+
+    </div>
+
+    {% block content %}
+    {% endblock content %}
+  </div>
+
+</body>
+</html>

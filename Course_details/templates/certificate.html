@@ -1,0 +1,55 @@
+{% extends "nav.html" %}
+{% block content %}
+
+<div class="p-6">
+    <h1 class="text-2xl font-bold mb-4">Certificates</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for cert in certificate %}
+        <div class="border rounded-xl p-3 shadow">
+            <img src="{{ cert.certificate_img.url }}" alt="{{ cert.title }}" class="w-full h-64 object-contain">
+            <p class="text-center font-medium mt-2">{{ cert.title }}</p>
+            <p class="text-center font-medium mt-2">{{ cert.description }}</p>
+            <a href="javascript:void(0)"
+                onclick="shareWhatsApp('{{cert.title}}', '{{cert.description}}', '{{cert.certificate_img.url}}')">
+                <i class="fa-regular fa-share-from-square" style="color: #757575;"></i>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<script>
+    async function shareWhatsApp(certTitle, certDescription, certImageUrl) {
+
+        var message = "🏆 *" + certTitle + "*" +
+            "\n\n📝 " + certDescription +
+            "\n\n🎓 Certified by: G-TEC Education, Pandikkad" +
+            "\n📞 Contact us for more info! :- +91 8891250789 ";
+
+        if (navigator.share) {
+            try {
+                const response = await fetch(certImageUrl);
+                const blob = await response.blob();
+                const file = new File([blob], "certificate.jpg", { type: blob.type });
+
+                await navigator.share({
+                    title: certTitle,
+                    text: message,
+                    files: [file]
+                });
+
+            } catch (err) {
+                fallbackShare(message);
+            }
+        } else {
+            fallbackShare(message);
+        }
+    }
+
+    function fallbackShare(message) {
+        var encoded = encodeURIComponent(message);
+        window.open("https://wa.me/?text=" + encoded, "_blank");
+    }
+</script>
+
+{% endblock content %}
