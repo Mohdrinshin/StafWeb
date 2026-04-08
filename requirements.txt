@@ -8,8 +8,10 @@ certifi==2026.2.25
 charset-normalizer==3.4.4
 Django==6.0.2
 frozenlist==1.8.0
+gunicorn==25.3.0
 idna==3.11
 multidict==6.7.1
+packaging==26.0
 pillow==12.1.1
 propcache==0.4.1
 PyJWT==2.11.0
