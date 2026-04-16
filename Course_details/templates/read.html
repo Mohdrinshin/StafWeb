@@ -48,20 +48,20 @@
                 </tr>
             </thead>
             <tbody>
-                {% for i in courses %}
-                <tr class="border-b border-gray-100 hover:bg-gray-50 course-row" data-department="{{ i.department.department|default:'' }}">
+                {% for i in course_data %}
+                <tr class="border-b border-gray-100 hover:bg-gray-50 course-row" data-department="{{ i.course.department.department|default:'' }}">
                     <td class="px-6 py-4 font-medium text-gray-800 course-name">
-                        <a href="{% url 'specific' i.id %}"
-                            class="hover:text-blue-600 hover:underline">{{i.course_name}}</a>
+                        <a href="{% url 'specific' i.course.id %}"
+                            class="hover:text-blue-600 hover:underline">{{i.course.course_name}}</a>
                     </td>
-                    <td class="px-6 py-4 text-gray-600">{{i.Duration}}</td>
-                    <td class="px-6 py-4 text-gray-600">{{i.fees}}</td>
-                    <td class="px-6 py-4 text-gray-600">{{i.miseellaneus_charge}}</td>
-                    <td class="px-6 py-4 text-gray-600">{{original}}</td>
-                    <td class="px-6 py-4 text-gray-600">{{discount}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.course.Duration}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.course.fees}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.course.miseellaneus_charge}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.original_price}}</td>
+                    <td class="px-6 py-4 text-gray-600">{{i.discount_price}}</td>
                     <td class="px-6 py-4 text-gray-600">
                         <a href="javascript:void(0)"
-                            onclick="shareWhatsApp('{{i.course_name}}', '{{original}}', '{{discount}}', '{{i.Duration}}','{{i.brochure_object.Brochure_img.url}}')">
+                            onclick="shareWhatsApp('{{i.course.course_name}}', '{{i.original_price}}', '{{i.discount_price}}', '{{i.course.Duration}}','{{i.course.brochure_object.Brochure_img.url}}')">
                             <i class="fa-regular fa-share-from-square" style="color: #757575;"></i>
                         </a>
                     </td>

@@ -138,26 +138,32 @@ class Course_readView(View):
 
         discount_price = 0
 
+        course_data = []
+
         for i in courses:
         
             original_price = i.fees + i.miseellaneus_charge
 
-            if original_price > 0:
+            if original_price > 0 and i.Discount_fee:
 
                 discount_price = original_price - round((original_price * i.Discount_fee.dicount / 100))
 
             else:
 
-                discount_price = 0 
+                discount_price = original_price
+
+            course_data.append({
+                'course': i,
+                'original_price': original_price,
+                'discount_price': discount_price
+            })
 
         return render(request, 'read.html', {
-            'courses': courses,
+            'course_data': course_data,
             'departments': departments,
             'search_query': search_query,
             'department_filter': department_filter,
             'data': data,
-            'original': original_price,
-            'discount': discount_price
         }) 
     
 class Course_specific(View):
