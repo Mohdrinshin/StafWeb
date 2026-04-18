@@ -71,8 +71,5 @@ python manage.py runserver
 # 🔐 Auth info
 Authentication is handled entirely via custom Class-Based Views (`RegisterView`, `LoginView`, `LogoutView`) utilizing `django.contrib.auth`. The platform relies on simple session-based authentication replacing standard usernames with emails for logging in. The system tracks active users directly in the default `User` model, serving authenticated sessions tailored towards staff administration accessibility.
 
-# 💳 Payment info
-*There is no active payment gateway code (e.g., Razorpay, Stripe, or PayPal) integrated into this application.* The system solely handles pricing calculation and display (Base Fees, Miscellaneous charges, Discounts, and Totals) for manual informational purposes.
-
 # 👨💻 Developer
 👨💻 Developer — Mohammed Rinshin
